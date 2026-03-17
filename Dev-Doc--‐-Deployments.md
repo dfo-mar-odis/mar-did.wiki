@@ -6,5 +6,5 @@
     * `git fetch`
     * `git pull`
     * Run migrations if required: `uv run manage.py migrate`
-    # Run collect static if required: `uv run manage.py collectstatic`
+    * Run collect static if required: `uv run manage.py collectstatic`
     * Restart the Mardid service: `sudo systemctrl restart mardid`
