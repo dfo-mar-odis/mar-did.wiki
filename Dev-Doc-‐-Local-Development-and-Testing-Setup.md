@@ -8,10 +8,10 @@
 
 # Steps to setup development environment
 1. Checkout the project
-1. Setup local Postgres database in a container (we'll use Podman)
-2. Build your python environmentusing UV
+2. Build your python environment using UV
 1. Initialize your local database
     1. Podman container must be running
+    1. Setup local Postgres database in a container (we'll use Podman)
     1. Setup the .env file in your local repo folder
         1. Set the MEDIA_IN and MEDIA_OUT variables to point to a local drive for file storage
         1. Setup database variables, if running locally with Podman container, the variables should be fine as they are.
@@ -21,3 +21,16 @@
 1. Start the webserver `uv run manage.py runserver 9000`
 1. Open a web browser and enter localhost:9000 in the address bar
 1. Have cake.
+
+# Checkout the project
+<code>git clone https://github.com/dfo-mar-odis/mardid</code>
+
+# Build your python environment using UV
+After installing UV, run `uv sync` to setup the .venv folder that contains the required packages. When working with UV replace all `python` commands with `uv run`. You can test the Django server using `uv run manage.py runserver`. This should start a server on localhost:8000, but there are more steps to setting up the database before the application can be accessed.
+
+# Initialize the local database
+## Podman must be running
+
+## Setup local Postgres database in a container.
+This assumes you have Podman installed with the podman compose extension.
+In the root `/mar-did` directory use `podman compose -f docker-compose-dev.yml up --detach` this will setup the Postgres container with the expected dev arguments on the default postgres port.
