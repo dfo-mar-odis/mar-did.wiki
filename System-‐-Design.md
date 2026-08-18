@@ -22,9 +22,10 @@ After saving the new mission the user should supply at least one leg. This could
 
 Datasets describe the kind of data that was collected on the mission. The user can select from multiple predefined Dataset Types to indicate that type will be present in the final dataset to be provided.
 
-For AZMP, AZOMP, and Groundfish missions there should be at a minimum:
+For AZMP, AZOMP, and Groundfish missions there should be:
 * Events Datatype, which consists of Elog, ANDES or custom event files. These event files describe what events took place during the mission.
 * CTD Datatype, files that will be processed by the ODIS datashop to produce a CTD_CAL datatype (calibrated CTD data).
+* BTL Dataset, uncalibrated processed CTD data that usually comes with a .btl and a .ros file.
 * Sample Datatypes:
     * CPHL datatype, Chlorophyll and Pheaophytin
     * PSAL datatype, Practical Salinity measured with a Salinometer
@@ -33,4 +34,9 @@ For AZMP, AZOMP, and Groundfish missions there should be at a minimum:
     * ZPLANKMULT datatype, Multinet zooplankton
 
 ## Add Datasets
+
+Once a Datatype has been added to a mission, the user can access the Dataset Status page. This page, for those with permissions, contains functions to upload files to individual Datasets. Note, multiple files can be uploaded, but there is a limit of 50 files and uploading many large files through the web browser might cause significant issues. There is a "Bulk Upload" method available on the Mission Details page for an initial intake of many files to upload and it can handle multiple datasets at ones.
+
+The upload function on the Dataset page works great for uploading single files like an excel file for Oxygen, Salinity, or Chlorophyll. It's even great when uploading several small files if Salinity or chlorophyll samples were processed in runs. Where it falls short is when uploading datasets like BTL files that can contain hundreds of *.btl and *.ros files or CTD datasets that contain hundreds of *.hex, *.bl, *.hdr and *.xmlcon files.
+
 ## Upload Files
